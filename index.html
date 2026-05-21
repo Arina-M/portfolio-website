@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Arina Miahkykh — Web Developer & Designer. Custom websites, landing pages, UI development. Odesa, Ukraine.">
+        <meta name="keywords" content="web developer, web designer, landing page, HTML CSS JS, Weblium, Figma, Odesa, Ukraine, portfolio">
+        <meta property="og:title" content="Arina Miahkykh — Web Developer & Designer">
+        <meta property="og:description" content="Crafting beautiful, functional websites and landing pages.">
+        <meta property="og:type" content="website">
+        <title>Arina Miahkykh — Web Developer & Designer</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./css/styles.css">
+        <script src="./js/main.js" defer></script>
+    </head>
+    <body>
+
+        <!-- SVG FILTERS — Liquid Glass (soft, no pixelation) -->
+        <svg class="svg-filters" aria-hidden="true">
+            <defs>
+                <!-- Cards: very soft warping, no visible artifacts -->
+                <filter id="lg-card" x="-5%" y="-5%" width="110%" height="110%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="noise"/>
+                    <feGaussianBlur in="noise" stdDeviation="8" result="blur"/>
+                    <feDisplacementMap in="SourceGraphic" in2="blur" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+                <!-- Pills / nav: even softer -->
+                <filter id="lg-pill" x="-5%" y="-5%" width="110%" height="110%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="noise"/>
+                    <feGaussianBlur in="noise" stdDeviation="10" result="blur"/>
+                    <feDisplacementMap in="SourceGraphic" in2="blur" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+            </defs>
+        </svg>
+
+        <!-- MESH BG -->
+        <div class="mesh-bg" aria-hidden="true"></div>
+        <div class="noise" aria-hidden="true"></div>
+
+        <!-- CUSTOM CURSOR -->
+        <div class="cursor" id="cursor"></div>
+        <div class="cursor-ring" id="cursorRing"></div>
+
+        <!-- MOBILE NAV -->
+        <div class="mobile-nav" id="mobileNav">
+            <button class="mobile-nav-close" onclick="closeMobileNav()">×</button>
+            <a href="#about" onclick="closeMobileNav()" data-uk="Про мене" data-en="About">Про мене</a>
+            <a href="#portfolio" onclick="closeMobileNav()" data-uk="Портфоліо" data-en="Portfolio">Портфоліо</a>
+            <a href="#services" onclick="closeMobileNav()" data-uk="Послуги" data-en="Services">Послуги</a>
+            <a href="#process" onclick="closeMobileNav()" data-uk="Процес" data-en="Process">Процес</a>
+            <a href="#contact" onclick="closeMobileNav()" data-uk="Контакт" data-en="Contact">Контакт</a>
+        </div>
+
+        <!-- NAV -->
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-dot" aria-hidden="true"></div>
+                arina.dev
+            </a>
+            <div class="nav-center">
+                <a href="#about" class="nav-link" data-uk="Про мене" data-en="About">Про мене</a>
+                <a href="#portfolio" class="nav-link" data-uk="Портфоліо" data-en="Portfolio">Портфоліо</a>
+                <a href="#services" class="nav-link" data-uk="Послуги" data-en="Services">Послуги</a>
+                <a href="#process" class="nav-link" data-uk="Процес" data-en="Process">Процес</a>
+                <a href="#contact" class="nav-link" data-uk="Контакт" data-en="Contact">Контакт</a>
+            </div>
+            <div class="nav-right">
+                <!-- LANG SWITCHER -->
+                <div class="control-pill">
+                    <button class="control-btn active" id="langUk" onclick="setLang('uk')">UA</button>
+                    <button class="control-btn" id="langEn" onclick="setLang('en')">EN</button>
+                </div>
+                <!-- THEME TOGGLE -->
+                <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme" role="switch" aria-checked="false" aria-label="Toggle light/dark theme">
+                    <div class="theme-toggle-thumb"></div>
+                </div>
+                <!-- HAMBURGER -->
+                <div class="hamburger" id="hamburger" onclick="openMobileNav()" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ══════════ HERO ══════════ -->
+        <section class="hero">
+            <div class="hero-inner">
+                <div>
+                    <div class="hero-tag">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-uk="Відкрита до нових проєктів" data-en="Available for new projects">Відкрита до нових проєктів</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Web
+                        <span class="hero-title-italic">developer</span>
+                    </h1>
+                    <h1 class="hero-title" style="animation-delay:0.15s" data-uk="& Дизайнер" data-en="& Designer">&amp; Дизайнер</h1>
+                    <p class="hero-sub" data-uk="Створюю сучасні вебсайти, лендінги та інтерфейси — від Figma-макета до живого сайту. Пишу чистий HTML/CSS/JS або запускаю на Weblium. Працюю з ✦ увагою до деталей." data-en="I build modern websites, landing pages and interfaces — from Figma design to live site. Clean HTML/CSS/JS or Weblium. Working with ✦ attention to detail.">
+                        Створюю сучасні вебсайти, лендінги та інтерфейси — від Figma-макета до живого сайту. Пишу чистий HTML/CSS/JS або запускаю на Weblium. Працюю з ✦ увагою до деталей.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#portfolio" class="btn btn-primary">
+                            <span data-uk="Переглянути роботи" data-en="View work">Переглянути роботи</span>
+                            <span class="btn-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a href="#contact" class="btn btn-ghost">
+                            <span data-uk="Написати мені" data-en="Get in touch">Написати мені</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-card glass">
+                    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+                        <div class="hero-card-avatar">AM</div>
+                        <div>
+                            <div class="hero-card-name">Arina Miahkykh</div>
+                            <div class="hero-card-role" data-uk="Web Developer · Web Designer" data-en="Web Developer · Web Designer">Web Developer · Web Designer</div>
+                        </div>
+                    </div>
+                    <div class="hero-card-divider"></div>
+                    <div class="hero-skills">
+                        <span class="skill-chip">HTML / CSS</span>
+                        <span class="skill-chip">JavaScript</span>
+                        <span class="skill-chip">Figma</span>
+                        <span class="skill-chip">Weblium</span>
+                        <span class="skill-chip">UI/UX</span>
+                        <span class="skill-chip">Responsive</span>
+                    </div>
+                    <div class="hero-stat-row">
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">4<span>+</span></div>
+                            <div class="hero-stat-label" data-uk="роки досвіду" data-en="years exp.">роки досвіду</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">20<span>+</span></div>
+                            <div class="hero-stat-label" data-uk="проєктів" data-en="projects">проєктів</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">5<span>★</span></div>
+                            <div class="hero-stat-label" data-uk="ніш" data-en="niches">ніш</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-hint" aria-hidden="true">
+                <span>scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- ══════════ ABOUT ══════════ -->
+        <section id="about">
+            <div class="about-inner">
+                <div>
+                    <div class="s-tag reveal" data-uk="Про мене" data-en="About me">Про мене</div>
+                    <h2 class="s-title reveal reveal-delay-1">
+                        <span data-uk="Поєдную" data-en="Combining">Поєдную</span>
+                        <em data-uk="код" data-en="code">код</em>
+                        <br>
+                        <span data-uk="і дизайн" data-en="and design">і дизайн</span>
+                    </h2>
+                    <p class="about-text reveal reveal-delay-2" data-uk="Я — веб-розробник і дизайнер з Одеси. Маю бакалаврат з computer science (ОНПУ, 2020–2024) і досвід у реальних проєктах — переважно через рекомендації. Займаюсь версткою сайтів і лендінгів, реалізацією UI та інтерактивних елементів на замовлення." data-en="I'm a web developer and designer from Odesa, Ukraine. With a bachelor's in Computer Science (ONPU, 2020–2024) and real-world project experience — mostly through word of mouth. I focus on website and landing page development, UI implementation and interactive elements.">
+                        Я — веб-розробник і дизайнер з Одеси. Маю бакалаврат з computer science (ОНПУ, 2020–2024) і досвід у реальних проєктах — переважно через рекомендації. Займаюсь версткою сайтів і лендінгів, реалізацією UI та інтерактивних елементів на замовлення.
+                    </p>
+                </div>
+                <div class="about-right">
+                    <div class="glass edu-card reveal">
+                        <div class="edu-year">2020 — 2024</div>
+                        <div class="edu-title" data-uk="Бакалаврат — Computer Science" data-en="Bachelor's — Computer Science">Бакалаврат — Computer Science</div>
+                        <div class="edu-sub" data-uk="Одеський національний політехнічний університет" data-en="Odesa National Polytechnic University">Одеський національний політехнічний університет</div>
+                    </div>
+                    <div class="glass about-info-card reveal reveal-delay-1">
+                        <div class="about-info-icon">💼</div>
+                        <div>
+                            <div class="about-info-title" data-uk="Фрілансер (сарафанне радіо)" data-en="Freelancer (word of mouth)">Фрілансер (сарафанне радіо)</div>
+                            <div class="about-info-sub" data-uk="Верстка сайтів і лендінгів, UI реалізація" data-en="Website layout, landing pages, UI implementation">Верстка сайтів і лендінгів, UI реалізація</div>
+                        </div>
+                    </div>
+                    <div class="glass about-info-card reveal reveal-delay-2">
+                        <div class="about-info-icon">🌍</div>
+                        <div>
+                            <div class="about-info-title" data-uk="Ніші: тревел, освіта, сонячна енергетика, SMM" data-en="Niches: travel, education, solar energy, SMM">Ніші: тревел, освіта, сонячна енергетика, SMM</div>
+                            <div class="about-info-sub" data-uk="Weblium + кастомна верстка" data-en="Weblium + custom development">Weblium + кастомна верстка</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ PORTFOLIO ══════════ -->
+        <section id="portfolio" class="portfolio">
+            <div class="portfolio-header reveal">
+                <div>
+                    <div class="s-tag" data-uk="Роботи" data-en="Portfolio">Роботи</div>
+                    <h2 class="s-title"><em data-uk="Проєкти" data-en="Projects">Проєкти</em><br><span data-uk="які я зробила" data-en="I've built">які я зробила</span></h2>
+                </div>
+                <a href="#contact" class="btn btn-ghost" style="align-self:flex-end;">
+                    <span data-uk="Всі проєкти →" data-en="All projects →">Всі проєкти →</span>
+                </a>
+            </div>
+
+            <div class="portfolio-grid">
+
+                <!-- PROJECT 1 -->
+                <div class="project-card reveal">
+                    <div class="project-thumb pc1">
+                        <div class="project-thumb-inner">☀️</div>
+                        <div class="project-ribs"></div><div class="project-shimmer"></div><div class="project-overlay"></div>
+                        <div class="project-popup">
+                            <div class="project-popup-tag" data-uk="Лендінг · Кастомна верстка" data-en="Landing · Custom code">Лендінг · Кастомна верстка</div>
+                            <div class="project-popup-title" data-uk="Solar Panel Landing" data-en="Solar Panel Landing">Solar Panel Landing</div>
+                            <div class="project-popup-desc" data-uk="Лендінг у тематиці сонячних панелей — адаптивна верстка, анімації, форма зворотного зв'язку." data-en="Landing page for solar energy — responsive layout, animations, contact form.">Лендінг у тематиці сонячних панелей — адаптивна верстка, анімації, форма зворотного зв'язку.</div>
+                            <div class="project-popup-actions">
+                                <a href="https://arina-m.github.io/solar/" target="_blank" rel="noopener" class="project-popup-link primary" data-uk="Переглянути →" data-en="View live →">Переглянути →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2 -->
+                <div class="project-card reveal reveal-delay-1">
+                    <div class="project-thumb pc2">
+                        <div class="project-thumb-inner">📱</div>
+                        <div class="project-ribs"></div><div class="project-shimmer"></div><div class="project-overlay"></div>
+                        <div class="project-popup">
+                            <div class="project-popup-tag" data-uk="Лендінг · SMM-агентство" data-en="Landing · SMM Agency">Лендінг · SMM-агентство</div>
+                            <div class="project-popup-title">SMM Agency Landing</div>
+                            <div class="project-popup-desc" data-uk="Сучасний лендінг для SMM-агентства: секції послуг, команда, ціни, форма. В процесі." data-en="Modern landing page for SMM agency: services, team, pricing, contact form. In progress.">Сучасний лендінг для SMM-агентства: секції послуг, команда, ціни, форма. В процесі.</div>
+                            <div class="project-popup-actions">
+                                <a href="https://arina-m.github.io/smm_agency/" target="_blank" rel="noopener" class="project-popup-link primary" data-uk="Переглянути →" data-en="View live →">Переглянути →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3 -->
+                <div class="project-card reveal reveal-delay-2">
+                    <div class="project-thumb pc3">
+                        <div class="project-thumb-inner">✈️</div>
+                        <div class="project-ribs"></div><div class="project-shimmer"></div><div class="project-overlay"></div>
+                        <div class="project-popup">
+                            <div class="project-popup-tag" data-uk="Сайт · Travel Agency" data-en="Website · Travel Agency">Сайт · Travel Agency</div>
+                            <div class="project-popup-title" data-uk="Travel Agency Website" data-en="Travel Agency Website">Travel Agency Website</div>
+                            <div class="project-popup-desc" data-uk="Сайт для тревел-агентства на Weblium — тури, галерея, бронювання, SEO." data-en="Travel agency website on Weblium — tours, gallery, booking, SEO.">Сайт для тревел-агентства на Weblium — тури, галерея, бронювання, SEO.</div>
+                            <div class="project-popup-actions">
+                                <a href="#contact" class="project-popup-link ghost" data-uk="Подробиці" data-en="Details">Подробиці</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4 -->
+                <div class="project-card reveal">
+                    <div class="project-thumb pc4">
+                        <div class="project-thumb-inner">📚</div>
+                        <div class="project-ribs"></div><div class="project-shimmer"></div><div class="project-overlay"></div>
+                        <div class="project-popup">
+                            <div class="project-popup-tag" data-uk="Лендінг · Курси англійської" data-en="Landing · English Courses">Лендінг · Курси англійської</div>
+                            <div class="project-popup-title" data-uk="English Courses Landing" data-en="English Courses Landing">English Courses Landing</div>
+                            <div class="project-popup-desc" data-uk="Лендінг для школи англійської мови — програми, відгуки, запис на пробне заняття." data-en="Landing for English language school — programs, reviews, free lesson signup.">Лендінг для школи англійської мови — програми, відгуки, запис на пробне заняття.</div>
+                            <div class="project-popup-actions">
+                                <a href="#contact" class="project-popup-link ghost" data-uk="Подробиці" data-en="Details">Подробиці</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 5 -->
+                <div class="project-card reveal reveal-delay-1">
+                    <div class="project-thumb pc5">
+                        <div class="project-thumb-inner">🛍️</div>
+                        <div class="project-ribs"></div><div class="project-shimmer"></div><div class="project-overlay"></div>
+                        <div class="project-popup">
+                            <div class="project-popup-tag" data-uk="Weblium · Послуги" data-en="Weblium · Services">Weblium · Послуги</div>
+                            <div class="project-popup-title" data-uk="Service Business Site" data-en="Service Business Site">Service Business Site</div>
+                            <div class="project-popup-desc" data-uk="Кілька сайтів для бізнесу послуг на Weblium — косметологія, ремонт, медицина." data-en="Multiple service business sites on Weblium — beauty, repair, healthcare.">Кілька сайтів для бізнесу послуг на Weblium — косметологія, ремонт, медицина.</div>
+                            <div class="project-popup-actions">
+                                <a href="#contact" class="project-popup-link ghost" data-uk="Подробиці" data-en="Details">Подробиці</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 6 - CTA -->
+                <div class="project-card reveal reveal-delay-2">
+                    <div class="project-thumb" style="background:linear-gradient(135deg, var(--accent-glow), rgba(200,168,240,0.05)); border:1px solid var(--glass-border); display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:var(--radius);flex-direction:column;gap:16px;text-align:center;padding:32px;">
+                        <div style="font-size:36px">✦</div>
+                        <div>
+                            <p style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px;" data-uk="Ваш проєкт тут" data-en="Your project here">Ваш проєкт тут</p>
+                            <p style="font-size:13px;color:var(--text2);" data-uk="Обговоримо ідею?" data-en="Shall we discuss?">Обговоримо ідею?</p>
+                        </div>
+                        <a href="#contact" class="btn btn-primary" style="font-size:13px;padding:10px 22px;">
+                            <span data-uk="Зв'язатись" data-en="Get in touch">Зв'язатись</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ SERVICES ══════════ -->
+        <section id="services" class="services">
+            <div class="services-inner">
+                <div class="services-header">
+                    <div class="s-tag reveal" data-uk="Послуги та ціни" data-en="Services & pricing">Послуги та ціни</div>
+                    <h2 class="s-title reveal reveal-delay-1">
+                        <span data-uk="Пакети" data-en="Packages">Пакети</span>
+                        <em data-uk="співпраці" data-en="to work with"> співпраці</em>
+                    </h2>
+                    <p class="s-sub reveal reveal-delay-2" data-uk="Обирай готовий пакет або напиши — складемо індивідуальну пропозицію." data-en="Pick a ready package or reach out — we'll craft a custom offer.">
+                        Обирай готовий пакет або напиши — складемо індивідуальну пропозицію.
+                    </p>
+                </div>
+
+                <div class="packages-grid">
+                    <!-- WEBLIUM PACKAGE -->
+                    <div class="package-card glass reveal">
+                        <div class="pack-name">STARTER</div>
+                        <div class="pack-title" data-uk="Weblium-сайт" data-en="Weblium Website">Weblium-сайт</div>
+                        <div class="pack-price">від 6 000 <span>₴</span></div>
+                        <div class="pack-period" data-uk="одноразово" data-en="one-time">одноразово</div>
+                        <ul class="pack-features">
+                            <li><span class="pack-check">✓</span><span data-uk="Сайт або лендінг на Weblium" data-en="Website or landing on Weblium">Сайт або лендінг на Weblium</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Адаптивний дизайн" data-en="Responsive design">Адаптивний дизайн</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Базова SEO-оптимізація" data-en="Basic SEO">Базова SEO-оптимізація</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Форма зворотного зв'язку" data-en="Contact form">Форма зворотного зв'язку</span></li>
+                            <li class="dim"><span class="pack-check">—</span><span data-uk="Кастомна анімація" data-en="Custom animation">Кастомна анімація</span></li>
+                            <li class="dim"><span class="pack-check">—</span><span data-uk="Figma-макет" data-en="Figma mockup">Figma-макет</span></li>
+                        </ul>
+                        <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center;" data-uk="Замовити →" data-en="Order →">Замовити →</a>
+                    </div>
+
+                    <!-- CUSTOM PACKAGE -->
+                    <div class="package-card glass featured reveal reveal-delay-1">
+                        <div class="package-badge" data-uk="ПОПУЛЯРНИЙ" data-en="POPULAR">ПОПУЛЯРНИЙ</div>
+                        <div class="pack-name">PRO</div>
+                        <div class="pack-title" data-uk="Кастомна верстка" data-en="Custom Development">Кастомна верстка</div>
+                        <div class="pack-price">від 12 000 <span>₴</span></div>
+                        <div class="pack-period" data-uk="одноразово" data-en="one-time">одноразово</div>
+                        <ul class="pack-features">
+                            <li><span class="pack-check">✓</span><span data-uk="HTML / CSS / JS з нуля" data-en="HTML / CSS / JS from scratch">HTML / CSS / JS з нуля</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Дизайн у Figma" data-en="Design in Figma">Дизайн у Figma</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Анімації та інтерактив" data-en="Animations & interactivity">Анімації та інтерактив</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Повна адаптивність" data-en="Full responsive">Повна адаптивність</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="SEO-оптимізація" data-en="SEO optimization">SEO-оптимізація</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Хостинг / деплой" data-en="Hosting / deployment">Хостинг / деплой</span></li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;" data-uk="Замовити →" data-en="Order →">Замовити →</a>
+                    </div>
+
+                    <!-- SUPPORT PACKAGE -->
+                    <div class="package-card glass reveal reveal-delay-2">
+                        <div class="pack-name">SUPPORT</div>
+                        <div class="pack-title" data-uk="Тех. підтримка" data-en="Tech Support">Тех. підтримка</div>
+                        <div class="pack-price">від 3 000 <span>₴</span></div>
+                        <div class="pack-period" data-uk="/ місяць" data-en="/ month">/ місяць</div>
+                        <ul class="pack-features">
+                            <li><span class="pack-check">✓</span><span data-uk="Оновлення контенту" data-en="Content updates">Оновлення контенту</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Виправлення помилок" data-en="Bug fixing">Виправлення помилок</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Нові секції / правки" data-en="New sections / edits">Нові секції / правки</span></li>
+                            <li><span class="pack-check">✓</span><span data-uk="Пріоритетна відповідь" data-en="Priority response">Пріоритетна відповідь</span></li>
+                            <li class="dim"><span class="pack-check">—</span><span data-uk="Новий дизайн" data-en="New design">Новий дизайн</span></li>
+                            <li class="dim"><span class="pack-check">—</span><span data-uk="Повна переробка" data-en="Full rebuild">Повна переробка</span></li>
+                        </ul>
+                        <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center;" data-uk="Замовити →" data-en="Order →">Замовити →</a>
+                    </div>
+                </div>
+
+                <!-- A LA CARTE -->
+                <div class="services-row" style="margin-top:16px;">
+                    <div class="service-chip glass reveal">
+                        <span class="service-chip-icon">🎨</span>
+                        <div class="service-chip-name" data-uk="Figma-макет" data-en="Figma Design">Figma-макет</div>
+                        <div class="service-chip-desc" data-uk="Дизайн сайту або лендінгу, компонентна бібліотека" data-en="Website or landing design, component library">Дизайн сайту або лендінгу, компонентна бібліотека</div>
+                    </div>
+                    <div class="service-chip glass reveal reveal-delay-1">
+                        <span class="service-chip-icon">✨</span>
+                        <div class="service-chip-name" data-uk="UI реалізація" data-en="UI Implementation">UI реалізація</div>
+                        <div class="service-chip-desc" data-uk="Верстка готового макету, піксель-परफект" data-en="Layout from mockup, pixel-perfect result">Верстка готового макету, піксель-परफект</div>
+                    </div>
+                    <div class="service-chip glass reveal reveal-delay-2">
+                        <span class="service-chip-icon">📊</span>
+                        <div class="service-chip-name">SEO</div>
+                        <div class="service-chip-desc" data-uk="Технічне SEO, мета-теги, швидкість завантаження" data-en="Technical SEO, meta tags, loading speed">Технічне SEO, мета-теги, швидкість завантаження</div>
+                    </div>
+                    <div class="service-chip glass reveal reveal-delay-3">
+                        <span class="service-chip-icon">🔧</span>
+                        <div class="service-chip-name" data-uk="Аудит сайту" data-en="Site Audit">Аудит сайту</div>
+                        <div class="service-chip-desc" data-uk="UX-аналіз, помилки, рекомендації щодо покращення" data-en="UX analysis, errors, improvement recommendations">UX-аналіз, помилки, рекомендації щодо покращення</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ PROCESS ══════════ -->
+        <section id="process" class="process">
+            <div class="process-inner">
+                <div class="s-tag reveal" data-uk="Як я працюю" data-en="How I work">Як я працюю</div>
+                    <h2 class="s-title reveal reveal-delay-1">
+                        <span data-uk="Від ідеї до" data-en="From idea to">Від ідеї до</span>
+                        <em data-uk="результату" data-en="result"> результату</em>
+                    </h2>
+                    <div class="process-grid">
+                        <div class="steps">
+                            <div class="step-item reveal">
+                            <div class="step-num-box">01</div>
+                            <div>
+                                <div class="step-title" data-uk="Знайомство та бриф" data-en="Discovery & Brief">Знайомство та бриф</div>
+                                <div class="step-desc" data-uk="Дізнаюсь про ваш бізнес, цілі сайту, аудиторію та побажання. Обговорюємо деталі у зручному месенджері." data-en="Learning about your business, website goals, audience and preferences. Discussion in your preferred messenger.">Дізнаюсь про ваш бізнес, цілі сайту, аудиторію та побажання. Обговорюємо деталі у зручному месенджері.</div>
+                                <div class="step-time" data-uk="↳ день звернення" data-en="↳ on the day of request">↳ день звернення</div>
+                            </div>
+                        </div>
+                        <div class="step-item reveal reveal-delay-1">
+                            <div class="step-num-box">02</div>
+                            <div>
+                                <div class="step-title" data-uk="Дизайн у Figma" data-en="Design in Figma">Дизайн у Figma</div>
+                                <div class="step-desc" data-uk="Готую макет — структура, стиль, типографіка. Два раунди правок включені. Ви бачите все до старту розробки." data-en="Creating mockup — structure, style, typography. Two revision rounds included. You see everything before development starts.">Готую макет — структура, стиль, типографіка. Два раунди правок включені. Ви бачите все до старту розробки.</div>
+                                <div class="step-time" data-uk="↳ 2–4 дні" data-en="↳ 2–4 days">↳ 2–4 дні</div>
+                            </div>
+                        </div>
+                        <div class="step-item reveal reveal-delay-2">
+                            <div class="step-num-box">03</div>
+                            <div>
+                                <div class="step-title" data-uk="Верстка та розробка" data-en="Layout & Development">Верстка та розробка</div>
+                                <div class="step-desc" data-uk="Пишу HTML/CSS/JS або збираю на Weblium. Адаптив для всіх пристроїв, чистий код, анімації." data-en="Writing HTML/CSS/JS or building on Weblium. Responsive for all devices, clean code, animations.">Пишу HTML/CSS/JS або збираю на Weblium. Адаптив для всіх пристроїв, чистий код, анімації.</div>
+                                <div class="step-time" data-uk="↳ 3–7 днів" data-en="↳ 3–7 days">↳ 3–7 днів</div>
+                            </div>
+                        </div>
+                        <div class="step-item reveal reveal-delay-3">
+                            <div class="step-num-box">04</div>
+                            <div>
+                                <div class="step-title" data-uk="Тест та здача" data-en="Testing & Delivery">Тест та здача</div>
+                                <div class="step-desc" data-uk="Тестую на різних пристроях і браузерах. SEO, хостинг, деплой — передаю готовий сайт разом з усіма доступами." data-en="Testing on different devices and browsers. SEO, hosting, deployment — delivering the finished site with all access credentials.">Тестую на різних пристроях і браузерах. SEO, хостинг, деплой — передаю готовий сайт разом з усіма доступами.</div>
+                                <div class="step-time" data-uk="↳ +1–2 дні" data-en="↳ +1–2 days">↳ +1–2 дні</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="process-card glass reveal reveal-delay-1">
+                        <span class="process-card-emoji">⚡</span>
+                        <div class="process-card-title" data-uk="Чому зі мною зручно" data-en="Why it's easy with me">Чому зі мною зручно</div>
+                        <p class="process-card-text" data-uk="Я не просто виконавець — прагну зрозуміти ваш бізнес і запропонувати рішення, яке дійсно працює. Прозора комунікація, чіткі дедлайни, жодних сюрпризів." data-en="I'm not just an executor — I want to understand your business and propose a solution that actually works. Transparent communication, clear deadlines, no surprises.">
+                            Я не просто виконавець — прагну зрозуміти ваш бізнес і запропонувати рішення, яке дійсно працює. Прозора комунікація, чіткі дедлайни, жодних сюрпризів.
+                        </p>
+                        <div class="process-tags">
+                            <span class="process-tag" data-uk="Чесні терміни" data-en="Honest deadlines">Чесні терміни</span>
+                            <span class="process-tag" data-uk="Зрозуміла ціна" data-en="Transparent pricing">Зрозуміла ціна</span>
+                            <span class="process-tag" data-uk="Адаптив завжди" data-en="Always responsive">Адаптив завжди</span>
+                            <span class="process-tag" data-uk="Увага до деталей" data-en="Detail-oriented">Увага до деталей</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════ FAQ ══════════ -->
+        <section id="faq">
+        <div class="faq-inner">
+            <div style="text-align:center;margin-bottom:16px;">
+            <div class="s-tag reveal" data-uk="Питання" data-en="FAQ">Питання</div>
+            </div>
+            <h2 class="s-title reveal" style="text-align:center;" data-uk="Часті запитання" data-en="Frequently asked">Часті запитання</h2>
+            <div class="faq-list">
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-uk="Скільки коштує сайт?" data-en="How much does a website cost?">Скільки коштує сайт?</span>
+                <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                <div class="faq-answer-inner" data-uk="Ціна залежить від складності та інструменту. Weblium-лендінг — від 6 000 ₴. Кастомна верстка — від 12 000 ₴. Технічна підтримка — від 3 000 ₴/міс. Для точного розрахунку — напишіть мені, обговоримо деталі." data-en="Price depends on complexity and tools. Weblium landing — from 6,000 UAH. Custom development — from 12,000 UAH. Support — from 3,000 UAH/mo. For exact pricing — reach out, let's discuss details.">Ціна залежить від складності та інструменту. Weblium-лендінг — від 6 000 ₴. Кастомна верстка — від 12 000 ₴. Технічна підтримка — від 3 000 ₴/міс. Для точного розрахунку — напишіть мені, обговоримо деталі.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal reveal-delay-1">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-uk="Скільки часу займає розробка?" data-en="How long does development take?">Скільки часу займає розробка?</span>
+                <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                <div class="faq-answer-inner" data-uk="Один лендінг — зазвичай 5–10 робочих днів. Повноцінний сайт — 10–20 днів. Терміни залежать від складності, кількості сторінок та швидкості погодження матеріалів." data-en="A landing page — usually 5–10 working days. A full website — 10–20 days. Timelines depend on complexity, number of pages and how quickly you approve materials.">Один лендінг — зазвичай 5–10 робочих днів. Повноцінний сайт — 10–20 днів. Терміни залежать від складності, кількості сторінок та швидкості погодження матеріалів.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal reveal-delay-2">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-uk="Чи можна внести зміни після здачі?" data-en="Can changes be made after delivery?">Чи можна внести зміни після здачі?</span>
+                <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                <div class="faq-answer-inner" data-uk="Так. До 14 днів після здачі — правки за технічним завданням безкоштовно. Подальші зміни — за окремим рахунком або у рамках пакету технічної підтримки." data-en="Yes. Up to 14 days after delivery — revisions per the technical brief are free. Further changes — quoted separately or within a support package.">Так. До 14 днів після здачі — правки за технічним завданням безкоштовно. Подальші зміни — за окремим рахунком або у рамках пакету технічної підтримки.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal reveal-delay-3">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-uk="Чи потрібен мені Figma-макет?" data-en="Do I need a Figma mockup?">Чи потрібен мені Figma-макет?</span>
+                <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                <div class="faq-answer-inner" data-uk="Не обов'язково — можемо обговорити вигляд словами або через референси. Але дизайн у Figma перед версткою сильно спрощує процес і знижує кількість правок." data-en="Not required — we can discuss the look verbally or through references. But a Figma design before development greatly simplifies the process and reduces revisions.">Не обов'язково — можемо обговорити вигляд словами або через референси. Але дизайн у Figma перед версткою сильно спрощує процес і знижує кількість правок.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                <span data-uk="Беретесь за термінові проєкти?" data-en="Do you take urgent projects?">Беретесь за термінові проєкти?</span>
+                <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                <div class="faq-answer-inner" data-uk="Залежить від завантаженості. Пишіть — якщо є можливість, обговоримо умови. Термінові замовлення можуть мати надбавку до вартості." data-en="Depends on availability. Reach out — if possible, we'll discuss terms. Rush orders may have a premium on price.">Залежить від завантаженості. Пишіть — якщо є можливість, обговоримо умови. Термінові замовлення можуть мати надбавку до вартості.</div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- ══════════ CONTACT ══════════ -->
+        <section id="contact" class="contact">
+        <div class="contact-inner">
+            <div>
+            <div class="s-tag reveal" data-uk="Контакт" data-en="Contact">Контакт</div>
+            <h2 class="s-title reveal reveal-delay-1">
+                <span data-uk="Обговоримо" data-en="Let's discuss">Обговоримо</span><br>
+                <em data-uk="ваш проєкт?" data-en="your project?">ваш проєкт?</em>
+            </h2>
+            <p class="s-sub reveal reveal-delay-2" data-uk="Напишіть у зручний месенджер або заповніть форму — відповідаю протягом кількох годин." data-en="Message me via any messenger or fill the form — I reply within a few hours.">
+                Напишіть у зручний месенджер або заповніть форму — відповідаю протягом кількох годин.
+            </p>
+            <div class="contact-links">
+                <a href="https://t.me/arina_m" target="_blank" rel="noopener" class="contact-link glass reveal reveal-delay-1">
+                <div class="contact-link-icon">✈️</div>
+                <div>
+                    <div class="contact-link-label">Telegram</div>
+                    <div class="contact-link-val">@arina_m</div>
+                </div>
+                </a>
+                <a href="mailto:arina@arina.dev" class="contact-link glass reveal reveal-delay-2">
+                <div class="contact-link-icon">✉️</div>
+                <div>
+                    <div class="contact-link-label">Email</div>
+                    <div class="contact-link-val">arina@arina.dev</div>
+                </div>
+                </a>
+                <a href="https://github.com/arina-m" target="_blank" rel="noopener" class="contact-link glass reveal reveal-delay-3">
+                <div class="contact-link-icon">🐙</div>
+                <div>
+                    <div class="contact-link-label">GitHub</div>
+                    <div class="contact-link-val">github.com/arina-m</div>
+                </div>
+                </a>
+            </div>
+            </div>
+
+            <div class="contact-form glass reveal reveal-delay-2">
+            <div class="form-title" data-uk="Розповідайте про проєкт" data-en="Tell me about your project">Розповідайте про проєкт</div>
+            <div class="form-row">
+                <div class="form-field">
+                <label class="form-label" data-uk="ІМ'Я" data-en="NAME">ІМ'Я</label>
+                <input type="text" class="form-input" placeholder="Ваше ім'я" data-ph-uk="Ваше ім'я" data-ph-en="Your name">
+                </div>
+                <div class="form-field">
+                <label class="form-label" data-uk="КОНТАКТ" data-en="CONTACT">КОНТАКТ</label>
+                <input type="text" class="form-input" placeholder="Telegram або email" data-ph-uk="Telegram або email" data-ph-en="Telegram or email">
+                </div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" data-uk="ТИП ПОСЛУГИ" data-en="SERVICE TYPE">ТИП ПОСЛУГИ</label>
+                <select class="form-select">
+                <option value="" data-uk="Оберіть пакет..." data-en="Select a package...">Оберіть пакет...</option>
+                <option value="weblium" data-uk="Weblium-сайт" data-en="Weblium Website">Weblium-сайт</option>
+                <option value="custom" data-uk="Кастомна верстка" data-en="Custom Development">Кастомна верстка</option>
+                <option value="design" data-uk="Figma-дизайн" data-en="Figma Design">Figma-дизайн</option>
+                <option value="support" data-uk="Технічна підтримка" data-en="Tech Support">Технічна підтримка</option>
+                <option value="other" data-uk="Інше" data-en="Other">Інше</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label class="form-label" data-uk="ОПИС ПРОЄКТУ" data-en="PROJECT DESCRIPTION">ОПИС ПРОЄКТУ</label>
+                <textarea class="form-textarea" placeholder="Розкажіть про ваш проєкт, бажаний результат..." data-ph-uk="Розкажіть про ваш проєкт, бажаний результат..." data-ph-en="Tell me about your project, desired outcome..."></textarea>
+            </div>
+            <button class="btn-form" data-uk="Надіслати повідомлення ✦" data-en="Send message ✦">Надіслати повідомлення ✦</button>
+            </div>
+        </div>
+        </section>
+
+        <!-- ══════════ FOOTER ══════════ -->
+        <footer>
+            <div class="footer-grid">
+                <!-- BRAND COL -->
+                <div>
+                    <a href="#top" class="footer-logo">
+                        <div class="footer-logo-dot" aria-hidden="true"></div>
+                        arina.dev
+                    </a>
+                    <p class="footer-brand-text" data-uk="Web Developer & Designer з Одеси. Створюю сайти, лендінги та інтерфейси з увагою до деталей та результату." data-en="Web Developer & Designer from Odesa. Building websites, landing pages and interfaces with attention to detail and results.">Web Developer & Designer з Одеси. Створюю сайти, лендінги та інтерфейси з увагою до деталей та результату.</p>
+                    <div class="footer-socials">
+                        <a href="https://t.me/arina_m" target="_blank" rel="noopener" class="footer-social">
+                            <span class="footer-social-icon">✈️</span> Telegram
+                        </a>
+                        <a href="https://github.com/arina-m" target="_blank" rel="noopener" class="footer-social">
+                            <span class="footer-social-icon">🐙</span> GitHub
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social">
+                            <span class="footer-social-icon">💼</span> LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NAV COL -->
+                <div>
+                    <div class="footer-col-title" data-uk="Навігація" data-en="Navigation">Навігація</div>
+                    <ul class="footer-col-links">
+                        <li><a href="#about" data-uk="Про мене" data-en="About">Про мене</a></li>
+                        <li><a href="#portfolio" data-uk="Портфоліо" data-en="Portfolio">Портфоліо</a></li>
+                        <li><a href="#services" data-uk="Послуги" data-en="Services">Послуги</a></li>
+                        <li><a href="#process" data-uk="Процес роботи" data-en="Work process">Процес роботи</a></li>
+                        <li><a href="#faq" data-uk="FAQ" data-en="FAQ">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- SERVICES COL -->
+                <div>
+                    <div class="footer-col-title" data-uk="Послуги" data-en="Services">Послуги</div>
+                    <ul class="footer-col-links">
+                        <li><a href="#services" data-uk="Weblium-сайт" data-en="Weblium Website">Weblium-сайт</a></li>
+                        <li><a href="#services" data-uk="Кастомна верстка" data-en="Custom Development">Кастомна верстка</a></li>
+                        <li><a href="#services" data-uk="Figma-дизайн" data-en="Figma Design">Figma-дизайн</a></li>
+                        <li><a href="#services" data-uk="Технічна підтримка" data-en="Tech Support">Технічна підтримка</a></li>
+                        <li><a href="#services" data-uk="SEO" data-en="SEO">SEO</a></li>
+                    </ul>
+                </div>
+
+                <!-- CONTACT COL -->
+                <div>
+                    <div class="footer-col-title" data-uk="Контакти" data-en="Contacts">Контакти</div>
+                    <ul class="footer-col-links">
+                        <li><a href="https://t.me/arina_m" target="_blank" rel="noopener">@arina_m</a></li>
+                        <li><a href="mailto:arina@arina.dev">arina@arina.dev</a></li>
+                        <li><a href="https://github.com/arina-m" target="_blank" rel="noopener">github.com/arina-m</a></li>
+                        <li style="color:var(--text3);font-size:12px;pointer-events:none;" data-uk="Одеса, Україна" data-en="Odesa, Ukraine">Одеса, Україна</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- BOTTOM BAR -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <span class="footer-copy">© 2025 Arina Miahkykh</span>
+                    <span class="footer-copy-divider" aria-hidden="true">·</span>
+                    <span class="footer-copy" data-uk="Всі права захищені" data-en="All rights reserved">Всі права захищені</span>
+                </div>
+                <a href="#top" class="footer-back-top" aria-label="Back to top" data-uk="↑ Вгору" data-en="↑ Top">↑ Вгору</a>
+            </div>
+        </footer>
+
+    </body>
+</html>
